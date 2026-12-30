@@ -1,41 +1,41 @@
 # Miner Simulator
 
-A 2D mining game built with **Godot 4** that doubles as an interactive
-demonstration of two classic CPU scheduling algorithms used to process mined
-ore:
+Mine ore in a 2D Godot game, then choose how the warehouse furnace processes it. Two scheduling policies let you compare which ore earns coins first when several stacks are waiting.
 
-- **First-Come, First-Served (FCFS)** — ore is processed in the order it arrives
-- **Non-preemptive Priority Scheduling** — higher-priority ore jumps the queue
+## Run the game from source
 
-Mine ore, upgrade your equipment, and watch the warehouse process your haul
-through the scheduling queue.
+1. Download [Final_source.zip](Final_source.zip) and extract it. If you downloaded the entire GitHub repository as a ZIP, extract the inner `Final_source.zip` as well.
+2. In **Godot 4.4 or newer**, choose **Import** in the Project Manager and select `new-game-project/project.godot`.
+3. Open **New Game Project**, wait for asset import to finish and press **F5** to run the main scene.
 
-## Get the game
-
-| File | What it is |
-|---|---|
-| `OS_GAME_FINAL.console.exe` | Prebuilt executable (console export) |
-| `Final_source.zip` | The complete Godot project source |
-
-To run from source: extract `Final_source.zip`, open its `project.godot` in
-Godot 4.4 or newer, and press F5.
+The project uses Godot's **Forward+** renderer. On Windows, `OS_GAME_FINAL.console.exe` is a console launcher. Its companion `OS_GAME_FINAL.exe` is missing from this checkout, so use the Godot project above.
 
 ## Controls
 
-| Input | Action |
-|---|---|
-| `W` `A` `S` `D` / arrow keys | move |
-| `Space` | attack / mine |
+| Key | Action |
+| --- | --- |
+| `W` `A` `S` `D` or arrow keys | Move |
+| `Space` | Attack / mine |
+| `I` | Toggle player inventory |
+| `O` | Toggle warehouse inventory |
+| `P` | Toggle cart inventory |
+| `U` | Toggle upgrades |
+| `1` | Start first-come, first-served processing |
+| `2` | Start non-preemptive priority processing |
 
-## What it demonstrates
+## Compare the two policies
 
-The warehouse keeps an ore processing queue. **FCFS** processes ore in the
-order it was mined, while **non-preemptive priority scheduling** sorts the
-queue by ore rarity (legend → epic → rare → common) before each run — so you
-can watch the difference in waiting time and throughput instead of just
-reading about it.
+1. Collect ore of different rarities. Enter the warehouse area while the furnace is idle to transfer your inventory.
+2. Press `O` to inspect the stacks. For a visible difference, put a lower-priority stack ahead of a higher-priority one.
+3. Press `1` and watch which stack finishes first. Wait for the furnace to finish, collect a similar batch and repeat with `2`.
 
----
+| Policy | Processing order |
+| --- | --- |
+| First-come, first-served (FCFS) | Occupied warehouse slots in their existing order |
+| Non-preemptive priority | Stacks sorted by rarity, from `legend` to `epic` to `rare` to `common` |
 
-*Built as an educational project. Source and game assets are bundled in
-`Final_source.zip`.*
+Ore of the same type can merge into a single stack. The furnace processes each stack fully before moving on, so FCFS here approximates arrival order **by stack**. While a batch is running, the warehouse blocks new deposits and ignores attempts to start another run.
+
+## Explore the source
+
+Inside `new-game-project/`, start with `assets/warehouse_inv.gd` for the keyboard shortcuts, `scene/warehouse.gd` for inventory transfers and `warehouse_manager.gd` for the two algorithms. Both call `process_items`, which waits for each item's processing time and awards coins.
